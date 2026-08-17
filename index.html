@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birthday Surprise 💗</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow:hidden;font-family:Arial;background:#12020a;color:white}
+.page{display:none;position:absolute;inset:0;height:100vh;text-align:center}
+.page.active{display:flex;align-items:center;justify-content:center}
+.dark{background:radial-gradient(circle,#4d0920,#120107)}
+.light{background:linear-gradient(145deg,#fff8fa,#efd8df);color:#613744}
+.box{width:90%;max-width:400px}
+h1,h2{font-family:Georgia;font-style:italic}
+small{color:#c58b9a}
+button{border:0;cursor:pointer}
+.btn{margin-top:20px;padding:13px 27px;border-radius:30px;background:#ff4d7d;color:white;font-weight:bold}
+.lock{font-size:55px;margin:15px}
+.code{font-size:23px;font-family:Georgia}
+.code span{color:#ff6b98}
+.display{height:45px;width:230px;margin:20px auto;border-bottom:1px solid #8b3150;font-size:25px;letter-spacing:8px;color:#ff83a8}
+.keys{width:240px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.key{height:44px;border-radius:9px;background:#250611;border:1px solid #71304a;color:white;font-size:15px}
+.key:active{transform:scale(.92)}
+.error{height:20px;color:#ff648c;font-size:10px;margin-top:8px}
+.heart{font-size:125px;color:#ff326b;animation:beat 1.2s infinite;background:none}
+@keyframes beat{50%{transform:scale(1.1)}}
+.big{font-size:130px;color:#ff326b;animation:beat 1.2s infinite}
+.cake{width:300px;height:220px;object-fit:contain;border-radius:15px;margin:20px auto;display:block}
+.age{font:110px Georgia;color:#dc7896}
+.card{margin:20px auto;padding:30px;border:1px solid #70233e;border-radius:15px;background:#26050f}
+.letter{margin:20px auto;padding:25px;width:310px;line-height:1.7;border-radius:15px;background:#25050e;border:1px solid #70233e;font-family:Georgia}
+.memory{height:260px;width:290px;background:#fff;padding:10px;margin:20px auto;box-shadow:0 5px 20px #0003}
+.memory div{height:100%;background:#180b10;display:flex;align-items:center;justify-content:center}
+.balloonArea{height:300px;position:relative}
+.balloon{position:absolute;width:70px;height:90px;border-radius:50%;animation:float 2s infinite}
+.b1{left:5%;top:30px;background:#ff4b7e}.b2{right:5%;top:60px;background:#a85cff}
+.b3{left:30%;bottom:20px;background:#ff9850}.b4{right:30%;bottom:50px;background:#48c6ff}
+@keyframes float{50%{transform:translateY(-12px)}}
+.wishes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wish{padding:12px;border-radius:10px;background:#360817;border:1px solid #76294a;font-size:11px}
+.final{background:radial-gradient(circle,#fff,#f0dbe1);color:#633d47}
+.finalHeart{font-size:85px;color:#ff5e89}
+.confetti{position:fixed;inset:0;pointer-events:none}
+.p{position:absolute;top:-20px;width:6px;height:12px;animation:fall 3s linear forwards}
+@keyframes fall{to{top:110%;transform:rotate(700deg)}}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<section class="page active dark" id="p1">
+<div class="box">
+<div> A LITTLE SOMETHING FOR YOU </div>
+<div class="lock">🔐</div>
+<div class="code">ENTER <span>SECRET CODE</span></div>
+<small>✨ Hint: Something Special ✨</small>
+<div class="display" id="display"></div>
+
+<div class="keys">
+<button class="key" onclick="key('1')">1</button>
+<button class="key" onclick="key('2')">2</button>
+<button class="key" onclick="key('3')">3</button>
+<button class="key" onclick="key('4')">4</button>
+<button class="key" onclick="key('5')">5</button>
+<button class="key" onclick="key('6')">6</button>
+<button class="key" onclick="key('7')">7</button>
+<button class="key" onclick="key('8')">8</button>
+<button class="key" onclick="key('9')">9</button>
+<button class="key" onclick="clearCode()">Clear</button>
+<button class="key" onclick="key('0')">0</button>
+<button class="key" onclick="back()">⌫</button>
+</div>
+<div class="error" id="err"></div>
+</div>
+</section>
+
+<!-- HEART -->
+<section class="page light" id="p2">
+<div class="box">
+<h2>A little something for you!</h2>
+<small>Tap the heart to continue</small>
+<div style="height:300px;display:flex;align-items:center;justify-content:center">
+<button class="heart" onclick="next()">♥</button>
+</div>
+</div>
+</section>
+
+<!-- BIRTHDAY -->
+<section class="page light" id="p3">
+<div class="box">
+<p style="font:italic 18px Georgia">and... make it count!</p>
+<div class="big">♥</div>
+<h2>Happy Birthday</h2>
+<p>here's to your best moments 💗</p>
+<button class="btn" onclick="next()">Make a Wish ✨</button>
+</div>
+</section>
+
+<!-- CAKE -->
+<section class="page dark" id="p4">
+<div class="box">
+<h1>Make a Wish</h1>
+<small>Tap the button to blow out the candles!</small>
+
+<img class="cake" src="cake.png" alt="Birthday Cake">
+
+<button class="btn" onclick="celebrate()">Blow Candles 🕯️</button>
+</div>
+</section>
+
+<!-- AGE -->
+<section class="page light" id="p5">
+<div class="box">
+<small>YOU ARE NOW</small>
+<div class="age">17</div>
+<h2>YEARS YOUNG 🌷</h2>
+<p style="margin:20px">Seventeen looks absolutely gorgeous on you, Meri Jaan 💗</p>
+<button class="btn" onclick="next()">Something Special ✨</button>
+</div>
+</section>
+
+<!-- SECRET -->
+<section class="page dark" id="p6">
+<div class="box">
+<h1>A secret wish</h1>
+<div class="card">
+<h2>Love you Meri Jaan 💗</h2>
+</div>
+<button class="btn" onclick="next()">Open Something 💌</button>
+</div>
+</section>
+
+<!-- LETTER -->
+<section class="page dark" id="p7">
+<div class="box">
+<h1>JUST FOR YOU ✨</h1>
+<small>From my heart to yours</small>
+<div class="letter" onclick="this.innerHTML='تم میری زندگی کی اُن خوبصورت خوشیوں میں سے ہو جنہیں الفاظ میں بیان کرنا مشکل ہے۔<br><br>دعا ہے تمہاری ہر صبح مسکراہٹ سے شروع ہو اور ہر رات سکون کے ساتھ ختم ہو۔<br><br><b>سالگرہ مبارک ہو! 🎂💖</b>'">
+💌<br><br>Tap to open your letter
+</div>
+<button class="btn" onclick="next()">Beautiful Memories 📸</button>
+</div>
+</section>
+
+<!-- MEMORIES -->
+<section class="page light" id="p8">
+<div class="box">
+<h1>OUR<br>BEAUTIFUL<br>MEMORIES</h1>
+<div class="memory">
+<div>
+<button class="btn" onclick="document.getElementById('file').click()">📸 Add Photo</button>
+<input id="file" type="file" accept="image/*" hidden onchange="photo(this)">
+</div>
+</div>
+<small>Our memories ❤️</small>
+<button class="btn" onclick="next()">Next ✨</button>
+</div>
+</section>
+
+<!-- BALLOONS -->
+<section class="page dark" id="p9">
+<div class="box">
+<h1>JUST FOR YOU 🎈</h1>
+<small>Pop the balloons!</small>
+
+<div class="balloonArea">
+<div class="balloon b1" onclick="pop(this)"></div>
+<div class="balloon b2" onclick="pop(this)"></div>
+<div class="balloon b3" onclick="pop(this)"></div>
+<div class="balloon b4" onclick="pop(this)"></div>
+</div>
+
+<div class="wishes">
+<div class="wish">تمہاری مسکراہٹ ہمیشہ خوبصورت رہے 🌸</div>
+<div class="wish">اللہ تمہیں ہر خوشی عطا کرے ❤️</div>
+<div class="wish">تمہاری ہر دعا قبول ہو ✨</div>
+<div class="wish">تم ہمیشہ خوش رہو 💗</div>
+</div>
+
+<button class="btn" onclick="next()">One Last Surprise ✨</button>
+</div>
+</section>
+
+<!-- FINAL -->
+<section class="page final" id="p10">
+<div class="box">
+<div class="finalHeart">♥</div>
+<h2>In your smile, I found my peace.</h2>
+<p style="margin:15px;font:italic 20px Georgia">
+In your love, I found my home. 💗
+</p>
+<button class="btn" onclick="location.reload()">Replay 🔄</button>
+</div>
+</section>
+
+<audio id="music" src="song.mp3" loop></audio>
+
+<script>
+let page=1;
+let code="";
+const PASS="0911";
+
+function show(n){
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+document.getElementById("p"+n).classList.add("active");
+page=n;
+}
+
+function next(){
+if(page<10)show(page+1);
+}
+
+function key(x){
+if(code.length>=4)return;
+code+=x;
+document.getElementById("display").textContent="•".repeat(code.length);
+
+if(code.length===4){
+setTimeout(()=>{
+if(code===PASS){
+document.getElementById("music").play().catch(()=>{});
+show(2);
+}else{
+document.getElementById("err").textContent="Wrong code 💔";
+setTimeout(()=>{
+code="";
+document.getElementById("display").textContent="";
+document.getElementById("err").textContent="";
+},800);
+}
+},150);
+}
+}
+
+function clearCode(){
+code="";
+document.getElementById("display").textContent="";
+}
+
+function back(){
+code=code.slice(0,-1);
+document.getElementById("display").textContent="•".repeat(code.length);
+}
+
+function celebrate(){
+confetti(80);
+setTimeout(next,700);
+}
+
+function pop(el){
+el.style.transform="scale(0)";
+el.style.opacity="0";
+confetti(15);
+}
+
+function photo(input){
+let file=input.files[0];
+if(!file)return;
+
+let url=URL.createObjectURL(file);
+let box=document.querySelector(".memory div");
+
+box.innerHTML="";
+let img=document.createElement("img");
+img.src=url;
+img.style.width="100%";
+img.style.height="100%";
+img.style.objectFit="cover";
+box.appendChild(img);
+}
+
+function confetti(num){
+let layer=document.createElement("div");
+layer.className="confetti";
+document.body.appendChild(layer);
+
+let colors=["#ff4777","#ff83a5","#ffd166","#fff","#bd6aff"];
+
+for(let i=0;i<num;i++){
+let x=document.createElement("span");
+x.className="p";
+x.style.left=Math.random()*100+"%";
+x.style.background=colors[Math.floor(Math.random()*colors.length)];
+x.style.animationDuration=(2+Math.random()*2)+"s";
+layer.appendChild(x);
+}
+
+setTimeout(()=>layer.remove(),5000);
+}
+</script>
+
+</body>
+</html>
